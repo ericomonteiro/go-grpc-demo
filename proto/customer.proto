@@ -1,0 +1,52 @@
+syntax = "proto3";
+
+package customer;
+
+option go_package = "github.com/ericomonteiro/go-grpc-demo/proto";
+
+import "google/protobuf/timestamp.proto";
+
+service CustomerService {
+  rpc UpsertCustomer(UpsertCustomerRequest) returns (UpsertCustomerResponse);
+  rpc GetCustomer(GetCustomerRequest) returns (GetCustomerResponse);
+  rpc ListCustomers(ListCustomersRequest) returns (ListCustomersResponse);
+}
+
+message Customer {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+  google.protobuf.Timestamp created_at = 5;
+  google.protobuf.Timestamp updated_at = 6;
+}
+
+message UpsertCustomerRequest {
+  int32 id = 1;
+  string name = 2;
+  string email = 3;
+  string phone = 4;
+}
+
+message UpsertCustomerResponse {
+  Customer customer = 1;
+  bool created = 2;
+}
+
+message GetCustomerRequest {
+  int32 id = 1;
+}
+
+message GetCustomerResponse {
+  Customer customer = 1;
+}
+
+message ListCustomersRequest {
+  int32 page = 1;
+  int32 page_size = 2;
+}
+
+message ListCustomersResponse {
+  repeated Customer customers = 1;
+  int32 total = 2;
+}
